@@ -1,23 +1,26 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App.jsx";
+
 import { createBrowserRouter, RouterProvider } from "react-router";
 import Contact from "./Pages/Contact.jsx";
 import About from "./Pages/About.jsx";
+import Home from "./Pages/Home.jsx";
 
 const router = createBrowserRouter([
   {
-    path: "/kabbo",
-    element: <App />,
+    index: true,
+    // element: <Contact />,
+    Component: Home,
   },
   {
     path: "/contact",
-    element: <Contact />,
+    // element: <Contact />,
+    Component: Contact,
   },
   {
     path: "/about",
-    element: <About />,
+    element: <h1 style={{ color: "blueviolet" }}>About</h1>,
   },
 ]);
 
